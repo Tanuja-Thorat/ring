@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA | Fine Rings</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --gold: #c9a227;
+      --gold-light: #e8d48b;
+      --dark: #0f0f0f;
+      --dark-2: #1a1a1a;
+      --text: #f5f5f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.6rem 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold) !important;
+      letter-spacing: 3px;
+    }
+
+    .nav-link {
+      color: #ccc !important;
+      font-weight: 500;
+      margin: 0 0.8rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,162,39,0.08) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 span {
+      color: var(--gold);
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #aaa;
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      color: #111;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,162,39,0.3);
+    }
+
+    .btn-outline-gold {
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      padding: 0.85rem 2.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* ========== SECTION ========== */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    /* ========== PRODUCT CARDS ========== */
+    .product-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(201,162,39,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .product-img {
+      height: 280px;
+      background: linear-gradient(145deg, #222, #111);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img i {
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.85;
+      transition: transform 0.4s;
+    }
+
+    .product-card:hover .product-img i {
+      transform: scale(1.15);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    .product-body {
+      padding: 1.5rem;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .product-meta {
+      color: #777;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ========== CATEGORIES ========== */
+    .category-card {
+      background: var(--dark-2);
+      border-radius: 16px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .category-card i {
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about-img {
+      height: 450px;
+      background: linear-gradient(145deg, #1f1f1f, #111);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201,162,39,0.15);
+    }
+
+    .about-img i {
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonial-card {
+      background: var(--dark-2);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      height: 100%;
+    }
+
+    .stars {
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      color: #bbb;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-form .form-control {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+    }
+
+    .contact-form .form-control:focus {
+      background: var(--dark-2);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 0.2rem rgba(201,162,39,0.15);
+      color: #fff;
+    }
+
+    .contact-form .form-control::placeholder {
+      color: #666;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(201,162,39,0.15);
+      padding: 60px 0 30px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .footer-links a {
+      color: #888;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201,162,39,0.3);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-right: 0.6rem;
+      transition: all 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* ========== UTILITIES ========== */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 2rem;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">AURELIA</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list text-light fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#collection">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a href="#collection" class="btn btn-gold btn-sm px-4">Shop Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <p class="text-uppercase mb-3" style="letter-spacing: 4px; color: var(--gold); font-size: 0.85rem;">
+            Fine Jewelry Collection
+          </p>
+          <h1>Timeless <span>Rings</span><br>for Every Moment</h1>
+          <p>
+            Discover handcrafted rings designed with precision and passion. 
+            From engagement classics to modern statement pieces.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#collection" class="btn btn-gold">Explore Collection</a>
+            <a href="#about" class="btn btn-outline-gold">Our Story</a>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center d-none d-lg-block">
+          <div style="font-size: 18rem; color: var(--gold); opacity: 0.15; line-height: 1;">
+            <i class="bi bi-ring"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COLLECTION ========== -->
+  <section id="collection">
+    <div class="container">
+      <div class="text-center">
+        <p class="section-subtitle">Featured Pieces</p>
+        <h2 class="section-title">Our Signature Collection</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <div class="product-img">
+              <span class="product-badge">BESTSELLER</span>
+              <i class="bi bi-gem"></i>
+            </div>
+            <div class="product-body">
+              <h5 class="product-title">Eternal Solitaire</h5>
+              <p class="product-meta">18K Gold · 1.2ct Diamond</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$2,450</span>
+                <button class="btn btn-sm btn-outline-gold">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <div class="product-img">
+              <i class="bi bi-ring"></i>
+            </div>
+            <div class="product-body">
+              <h5 class="product-title">Celestial Halo</h5>
+              <p class="product-meta">Platinum · 0.9ct Sapphire</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$1,890</span>
+                <button class="btn btn-sm btn-outline-gold">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <div class="product-img">
+              <span class="product-badge">NEW</span>
+              <i class="bi bi-stars"></i>
+            </div>
+            <div class="product-body">
+              <h5 class="product-title">Luna Stack</h5>
+              <p class="product-meta">Rose Gold · Diamond Band</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$980</span>
+                <button class="btn btn-sm btn-outline-gold">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card">
+            <div class="product-img">
+              <i class="bi bi-heart"></i>
+            </div>
+            <div class="product-body">
+              <h5 class="product-title">Vintage Promise</h5>
+              <p class="product-meta">Yellow Gold · Emerald Cut</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$1,650</span>
+                <button class="btn btn-sm btn-outline-gold">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES ========== -->
+  <section id="categories" style="background: #111;">
+    <div class="container">
+      <div class="text-center">
+        <p class="section-subtitle">Browse by Style</p>
+        <h2 class="section-title">Ring Categories</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <div class="category-card">
+            <i class="bi bi-heart-fill"></i>
+            <h5>Engagement</h5>
+            <p class="text-muted small mb-0">Timeless proposals</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card">
+            <i class="bi bi-people-fill"></i>
+            <h5>Wedding</h5>
+            <p class="text-muted small mb-0">Matching bands</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card">
+            <i class="bi bi-stars"></i>
+            <h5>Statement</h5>
+            <p class="text-muted small mb-0">Bold designs</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card">
+            <i class="bi bi-gift"></i>
+            <h5>Everyday</h5>
+            <p class="text-muted small mb-0">Minimal elegance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="about-img">
+            <i class="bi bi-gem"></i>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <p class="section-subtitle text-start">Our Story</p>
+          <h2 class="section-title">Crafted with Passion</h2>
+          <p class="text-muted mb-4" style="line-height: 1.8;">
+            At Aurelia, every ring is more than jewelry — it's a promise, a memory, a celebration. 
+            Our master artisans combine traditional techniques with modern design to create pieces 
+            that last generations.
+          </p>
+          <p class="text-muted mb-4" style="line-height: 1.8;">
+            We source ethically, design thoughtfully, and deliver excellence. From the first sketch 
+            to the final polish, quality is never compromised.
+          </p>
+          <div class="row g-4 mt-2">
+            <div class="col-4 text-center">
+              <h3 class="text-warning mb-0">15+</h3>
+              <small class="text-muted">Years</small>
+            </div>
+            <div class="col-4 text-center">
+              <h3 class="text-warning mb-0">8k+</h3>
+              <small class="text-muted">Happy Clients</small>
+            </div>
+            <div class="col-4 text-center">
+              <h3 class="text-warning mb-0">100%</h3>
+              <small class="text-muted">Ethical</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials" style="background: #111;">
+    <div class="container">
+      <div class="text-center">
+        <p class="section-subtitle">What People Say</p>
+        <h2 class="section-title">Client Love</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">
+              "The engagement ring exceeded every expectation. The craftsmanship is incredible 
+              and the team helped us every step of the way."
+            </p>
+            <strong>— Sarah & James</strong>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">
+              "I wear my Aurelia stack every day. Minimal, elegant, and people always notice. 
+              Worth every penny."
+            </p>
+            <strong>— Priya M.</strong>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">
+              "Beautiful packaging, fast shipping, and the ring looks even better in person. 
+              Already planning my next purchase."
+            </p>
+            <strong>— Daniel K.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center">
+            <p class="section-subtitle">Get in Touch</p>
+            <h2 class="section-title">Book a Consultation</h2>
+            <div class="divider"></div>
+            <p class="text-muted mb-5">Have questions about sizing, custom designs, or care? We're here to help.</p>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control" placeholder="Subject">
+              </div>
+              <div class="col-12">
+                <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-gold px-5">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="footer-brand mb-3">AURELIA</div>
+          <p class="text-muted small" style="max-width: 280px;">
+            Crafting exceptional rings that celebrate life's most meaningful moments.
+          </p>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-pinterest"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-light mb-3">Shop</h6>
+          <div class="footer-links">
+            <a href="#collection">All Rings</a>
+            <a href="#categories">Engagement</a>
+            <a href="#categories">Wedding</a>
+            <a href="#categories">Everyday</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-light mb-3">Company</h6>
+          <div class="footer-links">
+            <a href="#about">About Us</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="#">Care Guide</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-light mb-3">Stay Updated</h6>
+          <p class="text-muted small">Get exclusive offers and new arrivals.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Email address" style="background:#1a1a1a;border-color:#333;color:#fff;">
+            <button class="btn btn-gold">Join</button>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: #222;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <p class="text-muted small mb-0">© 2025 Aurelia. All rights reserved.</p>
+        <p class="text-muted small mb-0">Designed with ♥ for timeless beauty</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent. We will get back to you soon.');
+      this.reset();
+    });
+
+    // Add to cart buttons
+    document.querySelectorAll('.product-card .btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const title = this.closest('.product-body').querySelector('.product-title').textContent;
+        alert(`"${title}" added to cart!`);
+      });
+    });
+  </script>
+</body>
+</html>
